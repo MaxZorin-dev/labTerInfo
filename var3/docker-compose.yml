@@ -1,0 +1,30 @@
+name: var3-rag-zorin
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_DB: rag
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag_demo_only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-rag.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U rag -d rag -tAc \"SELECT to_regclass('public.chunks') IS NOT NULL\" | grep -qx t"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  demo:
+    profiles: [demo]
+    build: .
+    environment:
+      DATABASE_URL: postgresql://rag:rag_demo_only@db:5432/rag
+      OMP_NUM_THREADS: "2"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

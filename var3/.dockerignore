@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!model/
+!model/tokenizer.json
+!model/model_quantized.onnx
+!rag.py
+!eval.json
+!documents/
+!documents/**

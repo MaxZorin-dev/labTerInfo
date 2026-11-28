@@ -1,0 +1,5 @@
+[
+  {"id": "travel", "file": "travel.pdf", "version": "2.1", "group": "all"},
+  {"id": "access", "file": "access.docx", "version": "3.0", "group": "all"},
+  {"id": "finance", "file": "finance.docx", "version": "1.2", "group": "finance"}
+]

@@ -1,0 +1,95 @@
+<mxfile host="Electron">
+  <diagram id="rag-draft" name="Вариант 3">
+    <mxGraphModel dx="1294" dy="962" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="660" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="index-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="Загружаем документы" vertex="1">
+          <mxGeometry height="25" width="350" x="30" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="files" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="PDF, DOCX&lt;br&gt;manifest.json" vertex="1">
+          <mxGeometry height="60" width="145" x="30" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="extract" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Извлекаем текст&lt;br&gt;Режем на фрагменты&lt;br&gt;240 токенов / шаг 200" vertex="1">
+          <mxGeometry height="72" width="185" x="220" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="embed" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="E5 Small&lt;br&gt;Вектор для фрагмента" vertex="1">
+          <mxGeometry height="60" width="165" x="450" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f4f8;strokeColor=#666666;fontSize=14;" value="PostgreSQL + pgvector&lt;br&gt;Текст, векторы, версии, доступ&lt;br&gt;HNSW, GIN" vertex="1">
+          <mxGeometry height="78" width="275" x="665" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="search-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="Ищем по вопросу" vertex="1">
+          <mxGeometry height="26" width="320" x="40" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="question" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Вопрос сотрудника" vertex="1">
+          <mxGeometry height="56" width="145" x="40" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Исходный текст +&lt;br&gt;вектор вопроса (E5)" vertex="1">
+          <mxGeometry height="66" width="180" x="220" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="groups" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=13;" value="Учебная группа: --group&lt;br&gt;В рабочей системе из сессии" vertex="1">
+          <mxGeometry height="57" width="215" x="220" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="search" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f4f8;strokeColor=#666666;fontSize=14;" value="Гибридный поиск&lt;br&gt;По вектору и по словам&lt;br&gt;Фильтр группы в обоих запросах&lt;br&gt;Сводим два списка (RRF)" vertex="1">
+          <mxGeometry height="92" width="275" x="480" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="result" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;" value="Что печатает ask:&lt;br&gt;топ фрагментов, файл, версия,&lt;br&gt;страница или раздел" vertex="1">
+          <mxGeometry height="75" width="215" x="510" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=light-dark(#000000,#919191);fontSize=14;" value="Генерация (не в Docker)&lt;br&gt;Ответ с источником или&lt;br&gt;&quot;В документах ответа нет&quot;" vertex="1">
+          <mxGeometry height="83" width="200" x="820" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="index-1" edge="1" parent="1" source="files" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="index-2" edge="1" parent="1" source="extract" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="embed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="index-3" edge="1" parent="1" source="embed" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-1" edge="1" parent="1" source="question" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="prepare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-2" edge="1" parent="1" source="prepare" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-groups" edge="1" parent="1" source="groups" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;" target="search">
+          <mxGeometry relative="1" x="0.1633" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="388.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ask-db" edge="1" parent="1" source="search" style="edgeStyle=orthogonalEdgeStyle;startArrow=block;endArrow=block;entryX=0.5;entryY=1;labelBackgroundColor=#ffffff;fontSize=12;" target="db" value="два запроса">
+          <mxGeometry relative="1" x="-0.0947" as="geometry">
+            <mxPoint y="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="590" y="210" />
+              <mxPoint x="802.5" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ask-result" edge="1" parent="1" source="search" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.57;exitY=1;entryX=0.5;entryY=0;" target="result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-llm" edge="1" parent="1" source="result" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;labelBackgroundColor=#ffffff;fontSize=12;html=1;" target="llm" value="фрагменты">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="question-llm" edge="1" parent="1" source="question" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=1;labelBackgroundColor=#ffffff;fontSize=12;" target="llm" value="исходный вопрос">
+          <mxGeometry relative="1" x="-0.0135" as="geometry">
+            <mxPoint y="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="110" y="325" />
+              <mxPoint x="110" y="561" />
+              <mxPoint x="910" y="561" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
